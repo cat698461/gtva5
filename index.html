@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟衣橱 - 穿搭搭配</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== 顶部导航 ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="site-logo">
+                <span>👗</span> 虚拟衣橱
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-section="outfit">穿搭展示</button>
+                <button class="nav-tab" data-section="add">添加服装</button>
+                <button class="nav-tab" data-section="wardrobe">我的衣橱</button>
+                <button class="nav-tab" data-section="saved">收藏穿搭</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== 主内容区 ========== -->
+    <main class="main-content">
+
+        <!-- ===== 穿搭展示 ===== -->
+        <section class="section active" id="section-outfit">
+            <h2 class="section-title">👗 穿搭展示</h2>
+            <p class="section-desc">点击左右按钮或滚动鼠标滚轮切换不同款式，自由搭配你的专属造型</p>
+
+            <div class="outfit-display" id="outfit-layers">
+                <!-- 由 app.js 动态生成 -->
+            </div>
+
+            <!-- 当前组合信息 -->
+            <div class="current-combo">
+                <h4>📋 当前穿搭组合</h4>
+                <div class="combo-list" id="current-combo-list">
+                    <!-- 由 app.js 动态生成 -->
+                </div>
+            </div>
+
+            <!-- 收藏按钮 -->
+            <div class="outfit-actions">
+                <button class="btn-save-outfit" id="btn-save-outfit">
+                    💝 收藏当前穿搭
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== 添加服装 ===== -->
+        <section class="section" id="section-add">
+            <h2 class="section-title">➕ 添加服装</h2>
+            <p class="section-desc">上传你的服装图片，丰富你的虚拟衣橱</p>
+
+            <div class="add-form-card" id="add-clothing-form">
+                <h3>📝 填写服装信息</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>服装名称 *</label>
+                        <input type="text" id="clothing-name" placeholder="例如：黑色运动卫衣" maxlength="30">
+                    </div>
+                    <div class="form-group">
+                        <label>服装类型 *</label>
+                        <select id="clothing-type">
+                            <option value="">请选择类型</option>
+                            <option value="hat">🧢 帽子</option>
+                            <option value="top">👔 衣服</option>
+                            <option value="pants">👖 裤子</option>
+                            <option value="shoes">👟 鞋子</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>服装颜色 *</label>
+                        <select id="clothing-color">
+                            <option value="">请选择颜色</option>
+                            <!-- 由 JS 动态填充，或使用预设列表 -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>服装风格 *</label>
+                        <select id="clothing-style">
+                            <option value="">请选择风格</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>备注</label>
+                        <textarea id="clothing-note" placeholder="输入备注信息（可选）" maxlength="100"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>服装图片</label>
+                        <div class="image-upload-area" id="image-upload-area">
+                            <div class="upload-icon">📸</div>
+                            <div class="upload-text">点击或拖拽上传服装图片</div>
+                            <div class="upload-hint">支持 JPG、PNG、WEBP 格式</div>
+                            <input type="file" id="clothing-image-input" accept="image/jpeg,image/png,image/webp">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" id="btn-reset-form">🔄 重置</button>
+                    <button class="btn btn-primary" id="btn-add-clothing">✅ 保存服装</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 我的衣橱 ===== -->
+        <section class="section" id="section-wardrobe">
+            <h2 class="section-title">🏠 我的衣橱</h2>
+            <p class="section-desc">管理你的所有服装，支持编辑、替换图片和删除</p>
+
+            <div class="wardrobe-tabs" id="wardrobe-tabs">
+                <!-- 由 app.js 动态生成 -->
+            </div>
+
+            <div class="wardrobe-grid" id="wardrobe-grid">
+                <!-- 由 app.js 动态生成 -->
+            </div>
+        </section>
+
+        <!-- ===== 收藏穿搭 ===== -->
+        <section class="section" id="section-saved">
+            <h2 class="section-title">💝 收藏穿搭</h2>
+            <p class="section-desc">查看和管理你收藏的穿搭方案，点击「穿上」快速恢复搭配</p>
+
+            <div class="saved-outfits-grid" id="saved-outfits-grid">
+                <!-- 由 app.js 动态生成 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== 弹出框 ========== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box" id="modal-content">
+            <!-- 由 app.js 动态生成 -->
+        </div>
+    </div>
+
+    <!-- ========== 提示消息容器 ========== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ========== 脚本 ========== -->
+    <script src="data.js"></script>
+    <script>
+        // 动态填充颜色和风格下拉框
+        document.addEventListener('DOMContentLoaded', () => {
+            const colorSelect = document.getElementById('clothing-color');
+            const styleSelect = document.getElementById('clothing-style');
+
+            if (typeof COLOR_OPTIONS !== 'undefined') {
+                COLOR_OPTIONS.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    colorSelect.appendChild(opt);
+                });
+            }
+
+            if (typeof STYLE_OPTIONS !== 'undefined') {
+                STYLE_OPTIONS.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s;
+                    styleSelect.appendChild(opt);
+                });
+            }
+        });
+    </script>
+    <script src="app.js"></script>
+
+</body>
+</html>
